@@ -140,6 +140,8 @@ export interface SetRelativeDataOptions {
     fired?: boolean;
     /** Origin of the write; omitted means the write is its own origin. */
     reason?: unknown;
+    /** Pass false to keep null-valued attributes on the destination node. Defaults to true. */
+    removeNullAttributes?: boolean;
 }
 
 /**
@@ -192,7 +194,7 @@ export class SourceBagNode extends BagNode {
      *
      * @param path The destination path.
      * @param value The value to store.
-     * @param options Attributes, fired flag and write origin.
+     * @param options Attributes, fired flag, write origin and null-attribute handling.
      */
     setRelativeData(path: string, value: unknown, options?: SetRelativeDataOptions): void;
     /**

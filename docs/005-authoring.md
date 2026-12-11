@@ -82,6 +82,10 @@ carries Data out of the builder subscribes once on `_dataroot` and receives nest
 Both `^path` and `=path` read Data during static rendering; neither subscribes.
 Relative paths use Source datapath scopes. Symbolic anchors include #FORM, #ANCHOR
 and node IDs. `GET`, `SET`, `PUT`, `FIRE` delegate to Bag access/event semantics.
+
+When a write should keep an attribute with an explicit null value, call
+`node.setRelativeData('.?quantity', null, { removeNullAttributes: false })`.
+The default follows Bag semantics and removes null-valued attributes.
 Explicit `^path:{}px` suffixes format typed values; named slots retain their
 attributes. Ordinary `${name}` text is literal. See [migration](035-pointer-suffixes.md). Direct synchronous BagResolvers use Bag resolution
 and caching. `_wdg` on a Data value read overrides authored attributes, excluding

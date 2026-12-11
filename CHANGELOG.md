@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.1 — 2026-12-11
+
+- Allow `SourceBagNode.setRelativeData` to retain explicit null attributes through
+  `removeNullAttributes: false`. By default, writes still remove null attributes.
+
 ## 0.7.0 — 2026-10-20
 
 - BREAKING: Source identity uses `nodeId` in both Python and JavaScript. Update

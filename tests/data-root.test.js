@@ -99,3 +99,21 @@ test('sub-builders share the parent content Bag and its wrapper', () => {
     child.data.setItem('shared', 1);
     assert.deepEqual(events, [{ evt: 'ins', pathlist: ['_root_'] }]);
 });
+
+test('relative attribute writes remove null by default and can keep it explicitly', () => {
+    const builder = new RootPage();
+    const source = builder.source.setItem('writer', null, { datapath: 'record' });
+    builder.data.setItem('record', 'payload', { count: 5, quantity: 3 });
+    const target = builder.data.getNode('record');
+
+    source.setRelativeData('.?count', null, { removeNullAttributes: false });
+    assert.equal(target.hasAttr('count'), true);
+    assert.equal(target.getAttr('count'), null);
+
+    source.setRelativeData('.?quantity', 7, { removeNullAttributes: false });
+    assert.deepEqual(target.getAttr(), { count: null, quantity: 7 });
+    assert.equal(target.staticValue, 'payload');
+
+    source.setRelativeData('.?quantity', null);
+    assert.equal(target.hasAttr('quantity'), false);
+});
