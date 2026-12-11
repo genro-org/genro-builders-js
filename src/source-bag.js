@@ -218,13 +218,15 @@ export class SourceBagNode extends BagNode {
     }
 
     /** Write `value` into the datastore at `path`. */
-    setRelativeData(path, value, { attributes = null, fired = false, reason = null } = {}) {
+    setRelativeData(path, value, {
+        attributes = null, fired = false, reason = null, removeNullAttributes = true,
+    } = {}) {
         const data = this.data;
         const absPath = this.absDatapath(path);
         // bag-js setItem(path, value, attr, nodePosition, updattr,
         // removeNullAttributes, reason, fired). Omitted reason → true
         // (the write is its own origin), parity with set_relative_data.
-        data.setItem(absPath, value, attributes, '>', false, true,
+        data.setItem(absPath, value, attributes, '>', false, removeNullAttributes,
             reason === null ? true : reason, fired);
     }
 
