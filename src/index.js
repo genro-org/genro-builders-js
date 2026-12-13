@@ -9,7 +9,7 @@ export { BuilderBase, SOURCE_ROOT, DATA_ROOT } from './builder-base.js';
 export { RendererBase } from './renderer/base.js';
 export { XmlRenderer } from './renderer/xml.js';
 export { HtmlRenderer } from './renderer/html.js';
-export { SvgRenderer, svgAttributes } from './renderer/svg.js';
+export { SvgRenderer } from './renderer/svg.js';
 export { HtmlBuilder } from './builder/html.js';
 export { SvgBuilder } from './builder/svg.js';
 

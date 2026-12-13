@@ -21,30 +21,23 @@ const KEBAB_ATTRS = new Set([
 ]);
 
 // Maps to _VOID_TAGS in genro_builders/contrib/svg/svg_renderer.py.
+// Only elements with no children and no text content: the renderer writes no
+// content for them. metadata, title and desc hold text; feDiffuseLighting and
+// feSpecularLighting hold a light source.
 const VOID_TAGS = new Set([
     'animate', 'animateMotion', 'animateTransform', 'circle',
     'ellipse', 'feBlend', 'feColorMatrix', 'feComposite',
-    'feConvolveMatrix', 'feDiffuseLighting', 'feDisplacementMap',
+    'feConvolveMatrix', 'feDisplacementMap',
     'feDistantLight', 'feDropShadow', 'feFlood', 'feGaussianBlur',
     'feImage', 'feMergeNode', 'feMorphology', 'feOffset',
-    'fePointLight', 'feSpecularLighting', 'feSpotLight', 'feTile',
-    'feTurbulence', 'image', 'line', 'metadata', 'path', 'polygon',
+    'fePointLight', 'feSpotLight', 'feTile',
+    'feTurbulence', 'image', 'line', 'path', 'polygon',
     'polyline', 'rect', 'set', 'stop', 'use',
 ]);
 
-/** Adapt native grammar attribute names to SVG wire names. */
-export function svgAttributes(attrs) {
-    return Object.fromEntries(Object.entries(attrs || {}).map(([name, value]) => [
-        KEBAB_ATTRS.has(name) ? name.replaceAll('_', '-') : name,
-        value,
-    ]));
-}
-
-/** SVG specializes attribute spelling; XML owns composition and serialization. */
+/** SVG writes kebab attribute names at serialization, also on a boundary node. */
 export class SvgRenderer extends XmlRenderer {
     static mode = 'svg';
-
-    adaptAttrs(attrs) { return svgAttributes(attrs); }
 
     /** Void tags use the self-closing form `<rect ... />`, also when `xml` is false. */
     renderedItem(node, item, runtimeAttrs, { tag, pretty = false, depthOffset = 0 } = {}) {
@@ -55,5 +48,29 @@ export class SvgRenderer extends XmlRenderer {
             return `${indent}<${tag}${attrs} />${newline}`;
         }
         return super.renderedItem(node, item, runtimeAttrs, { tag, pretty, depthOffset });
+    }
+
+    _formatAttrs(attrs) {
+        const parts = [];
+        for (const [rawName, value] of Object.entries(attrs || {})) {
+            let name = rawName;
+            if (KEBAB_ATTRS.has(name)) {
+                name = name.replaceAll('_', '-');
+            } else if (name.startsWith('xmlns_')) {
+                // `xmlns_<prefix>` is the author form of a namespace
+                // declaration, as in XmlRenderer: it surfaces as `xmlns:<prefix>`.
+                name = `xmlns:${name.slice('xmlns_'.length)}`;
+            }
+            let rendered;
+            if (value === true) {
+                rendered = 'true';
+            } else if (value === false) {
+                rendered = 'false';
+            } else {
+                rendered = this._escapeAttr(value);
+            }
+            parts.push(` ${name}="${rendered}"`);
+        }
+        return parts.join('');
     }
 }
