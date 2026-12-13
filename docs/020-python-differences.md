@@ -10,8 +10,7 @@ Document ID: **GBJ-020**. Reviewed: **2026-09-21**.
 | --- | --- | --- |
 | Grammar | Decorators or JSON | JSON 1.1; agreed declaration adaptation. |
 | Arguments | Named kwargs | Attribute record; functions receive a bindings object. |
-| Formatting | Percent masks on Data reads | Source format + mask; approved. Python backport is separate. |
-| Text conversion | Python string representation | JS representation, e.g. true instead of True; locale/rounding differences documented. |
+| Text conversion | Python string representation | JS representation, e.g. true instead of True. |
 | Destinations | TargetWrapper base class | renderOpts/full contract without a base class; temporarily accepted. |
 | Files | Path targets and rendered_target | Not implemented in portable JS. |
 | Resolvers | Synchronous rendering | Synchronous resolvers work; Promise consumption has no agreed render contract. |
