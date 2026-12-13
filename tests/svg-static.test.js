@@ -14,8 +14,8 @@ test('HTML renders nested SVG with SVG spelling, case, and escaping', () => {
     assert.equal(
         page.render(),
         '<html><body><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" focusable="false">'
-        + '<linearGradient id="a&amp;b"><stop offset="50%" stop-color="red"></stop></linearGradient>'
-        + '<circle cx="10" cy="10" r="8" stroke-width="2" title="&quot;&lt;&amp;"></circle>'
+        + '<linearGradient id="a&amp;b"><stop offset="50%" stop-color="red" /></linearGradient>'
+        + '<circle cx="10" cy="10" r="8" stroke-width="2" title="&quot;&lt;&amp;" />'
         + '</svg></body></html>',
     );
 });
@@ -52,24 +52,24 @@ test('an explicit namespace on the first HTML child overrides the boundary defau
 test('SVG preserves scalar content and uses shared XML empty-element and attribute output', () => {
     const image = new SvgBuilder();
     const svg = image.root.svg({xmlns: 'http://www.w3.org/2000/svg', xmlns_xlink: 'urn:xlink'});
-    svg.metadata('license <&>');
+    svg.desc('license <&>');
     svg.rect({stroke_width: 2, focusable: false, 'data-enabled': true});
     assert.equal(image.render(),
         '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="urn:xlink">'
-        + '<metadata>license &lt;&amp;&gt;</metadata>'
-        + '<rect stroke-width="2" focusable="false" data-enabled="true"></rect></svg>');
+        + '<desc>license &lt;&amp;&gt;</desc>'
+        + '<rect stroke-width="2" focusable="false" data-enabled="true" /></svg>');
 });
 
 test('SVG adds an XML declaration only when explicitly requested for the document', () => {
     const image = new SvgBuilder();
-    image.root.svg().metadata('license');
-    const fragment = '<svg><metadata>license</metadata></svg>';
+    image.root.svg().desc('license');
+    const fragment = '<svg><desc>license</desc></svg>';
     assert.equal(image.render(), fragment);
     assert.equal(image.render({docHeader: true}),
         "<?xml version='1.0' encoding='UTF-8'?>" + fragment);
     assert.equal(image.render({docHeader: '<!-- generated -->'}), '<!-- generated -->' + fragment);
 
     const page = new HtmlBuilder();
-    page.root.html().body().svg().metadata('embedded');
-    assert.equal(page.render(), '<html><body><svg><metadata>embedded</metadata></svg></body></html>');
+    page.root.html().body().svg().desc('embedded');
+    assert.equal(page.render(), '<html><body><svg><desc>embedded</desc></svg></body></html>');
 });

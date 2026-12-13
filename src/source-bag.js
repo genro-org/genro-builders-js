@@ -20,9 +20,10 @@ import { pythonKeywordAttribute } from './utils.js';
 /** Sentinel key for a node's own value in runtimeToEvaluate (Python's None). */
 export const VALUE = Symbol('value');
 
-/** Structural attributes that never reach the rendered markup. */
+/** Structural attributes that never reach the rendered markup.
+ *  Maps to BuilderBase._meta_attrs in genro_builders/builder/base.py. */
 export const META_ATTRS = new Set([
-    '_meta', 'datapath', 'nodeId', 'ns', 'form', 'formId', '_anchor', 'updateOn',
+    'nodeId', '_meta', '_anchor', 'datapath', 'ns',
 ]);
 
 /** Domain attributes only, using the same keyword spelling in every consumer. */

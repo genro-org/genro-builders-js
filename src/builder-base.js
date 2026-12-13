@@ -20,7 +20,7 @@ import {pointerTransform, pointerDependencies, resolvePointerItems} from './poin
  * partial browser patches belong to Gramlot.
  */
 import { Bag, BagResolver } from '@genrojs/bag';
-import { SourceBag, SourceBagNode, createSourceHandle, sourceTarget, VALUE } from './source-bag.js';
+import { SourceBag, SourceBagNode, createSourceHandle, sourceTarget, VALUE, META_ATTRS } from './source-bag.js';
 import { parseGrammarDocument, resolveGrammarDeclarations, validateElementValues, validateCustomTypeValues } from './grammar-loader.js';
 import { Collection } from './collection.js';
 import { XmlRenderer } from './renderer/xml.js';
@@ -84,8 +84,6 @@ export const DATA_ROOT = '_root_';
  *  so every dialect inherits them. Called with a kwargs object
  *  (`dataSetter({destination, value})`, `dataFormula({destination, func, ...bindings})`,
  *  `dataController({func, ...bindings})`) — DIFF-PYTHON: JS has no **kwargs. */
-/** Schema fields of a data-element, stripped from the func bindings. */
-export const DATA_ELEMENT_FIELDS = new Set(['destination', 'func', 'value', '_on_start']);
 
 export class BuilderBase {
     /** The SourceBag class of this builder's Source (legacy GenroPy
@@ -574,12 +572,18 @@ export class BuilderBase {
         throw new Error(`data-element func '${func}' not found on any data_logic source`);
     }
 
-    /** Resolve static bindings and remove the element's own fields. */
+    /** Resolve static bindings and remove the element's own schema fields. */
     _bindings(node) {
+        // Maps to call_args_validations of the tag in Python _bindings: every
+        // non-variadic, non-framework parameter of the grammar declaration.
+        const parameters = this.schema[node.nodeTag]?.attributes?.parameters || [];
+        const fields = new Set(parameters
+            .filter(p => p.role !== 'framework' && !p.kind.startsWith('var_'))
+            .map(p => p.name));
         const [, resolved] = this.runtimeValues(node);
         const out = {};
         for (const [k, v] of Object.entries(resolved)) {
-            if (!DATA_ELEMENT_FIELDS.has(k)) {
+            if (!fields.has(k)) {
                 out[k] = v;
             }
         }
@@ -600,7 +604,7 @@ export class BuilderBase {
         if (node.nodeTag === 'dataSetter') {
             const attrs = {};
             for (const [k, v] of Object.entries(attr)) {
-                if (k !== 'destination' && k !== 'value' && !k.startsWith('_')) {
+                if (k !== 'destination' && k !== 'value' && !META_ATTRS.has(k)) {
                     attrs[k] = v;
                 }
             }

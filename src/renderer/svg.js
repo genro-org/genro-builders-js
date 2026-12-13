@@ -20,6 +20,17 @@ const KEBAB_ATTRS = new Set([
     'word_spacing', 'writing_mode',
 ]);
 
+// Maps to _VOID_TAGS in genro_builders/contrib/svg/svg_renderer.py.
+const VOID_TAGS = new Set([
+    'animate', 'animateMotion', 'animateTransform', 'circle',
+    'ellipse', 'feBlend', 'feColorMatrix', 'feComposite',
+    'feConvolveMatrix', 'feDiffuseLighting', 'feDisplacementMap',
+    'feDistantLight', 'feDropShadow', 'feFlood', 'feGaussianBlur',
+    'feImage', 'feMergeNode', 'feMorphology', 'feOffset',
+    'fePointLight', 'feSpecularLighting', 'feSpotLight', 'feTile',
+    'feTurbulence', 'image', 'line', 'metadata', 'path', 'polygon',
+    'polyline', 'rect', 'set', 'stop', 'use',
+]);
 
 /** Adapt native grammar attribute names to SVG wire names. */
 export function svgAttributes(attrs) {
@@ -34,4 +45,15 @@ export class SvgRenderer extends XmlRenderer {
     static mode = 'svg';
 
     adaptAttrs(attrs) { return svgAttributes(attrs); }
+
+    /** Void tags use the self-closing form `<rect ... />`, also when `xml` is false. */
+    renderedItem(node, item, runtimeAttrs, { tag, pretty = false, depthOffset = 0 } = {}) {
+        if (VOID_TAGS.has(tag)) {
+            const attrs = this._formatAttrs(runtimeAttrs);
+            const indent = pretty ? '  '.repeat(this._nodeDepth(node, depthOffset)) : '';
+            const newline = pretty ? '\n' : '';
+            return `${indent}<${tag}${attrs} />${newline}`;
+        }
+        return super.renderedItem(node, item, runtimeAttrs, { tag, pretty, depthOffset });
+    }
 }
