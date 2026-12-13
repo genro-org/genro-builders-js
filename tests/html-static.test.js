@@ -105,11 +105,11 @@ test('style parsing preserves semicolons inside CSS values', () => {
 });
 
 
-test('HTML closing behavior follows grammar metadata, including render-tag aliases', () => {
+test('HTML closing behavior follows the rendered tag, including render-tag aliases', () => {
     class ExtendedHtml extends HtmlBuilder {
         static {
             this.defineGrammar(grammarDocument('html-closing', {
-                linebreak: declaration({ sub_tags: '', _meta: { render_tag: 'void-alias', void: true } }),
+                linebreak: declaration({ sub_tags: '', _meta: { render_tag: 'br' } }),
                 emptyText: declaration({ sub_tags: '', _meta: { render_tag: 'span' } }),
             }));
         }
@@ -117,8 +117,7 @@ test('HTML closing behavior follows grammar metadata, including render-tag alias
     const builder = new ExtendedHtml();
     builder.root.linebreak();
     builder.root.emptyText();
-    assert.equal(builder.render({xml: false}), '<void-alias><span></span>');
-    assert.equal(builder.render({xml: true}), '<void-alias/><span></span>');
-    assert.equal(builder.schema.br._meta.void, true);
-    assert.equal(builder.schema.div._meta?.void, undefined);
+    assert.equal(builder.render({xml: false}), '<br><span></span>');
+    assert.equal(builder.render({xml: true}), '<br/><span></span>');
+    assert.equal(builder.schema.br._meta, null);
 });

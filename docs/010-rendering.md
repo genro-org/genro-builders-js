@@ -31,7 +31,7 @@ are not implemented. There is no required TargetWrapper base class in JS.
 
 `HtmlBuilder` defaults to HTML, `SvgBuilder` to SVG; every builder has XML mode.
 HTML handles escaped text/attributes, raw script/style content, boolean attributes,
-pretty output and void elements defined by grammar `_meta.void`. `xml:false`
+pretty output and the HTML5 void elements (`VOID_TAGS`). `xml:false`
 selects HTML-style void spelling; the default uses a trailing slash.
 
 `includeDatapath:true` adds stable IDs and pointer metadata without creating live
