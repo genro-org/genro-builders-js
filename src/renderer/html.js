@@ -3,6 +3,11 @@
 import { RendererBase } from './base.js';
 import { formatDisplay } from './display-format.js';
 
+// Maps to _VOID_TAGS in genro_builders/contrib/html/html_renderer.py.
+const VOID_TAGS = new Set([
+    'area', 'base', 'br', 'col', 'embed', 'hr', 'img',
+    'input', 'link', 'meta', 'source', 'track', 'wbr',
+]);
 const RAW_TEXT_TAGS = new Set(['style', 'script']);
 const BOOLEAN_ATTRS = new Set([
     'allowfullscreen', 'async', 'autofocus', 'autoplay', 'checked', 'controls',
@@ -122,7 +127,7 @@ export class HtmlRenderer extends RendererBase {
         }
         const indent = pretty ? '  '.repeat(this._nodeDepth(node, depthOffset)) : '';
         const newline = pretty ? '\n' : '';
-        if (node._getMeta('void')) return `${indent}<${tag}${attrs}${xml ? '/' : ''}>${newline}`;
+        if (VOID_TAGS.has(tag)) return `${indent}<${tag}${attrs}${xml ? '/' : ''}>${newline}`;
         if (Array.isArray(item)) {
             const body = this._composeStringFragments(item);
             return `${indent}<${tag}${attrs}>${newline}${body}${indent}</${tag}>${newline}`;

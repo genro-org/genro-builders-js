@@ -32,9 +32,13 @@ files in a developer's temporary directory. Run Sphinx with warnings as errors a
 shown in the README. Sphinx reads the version from package.json and uses the
 classic Read the Docs theme. Generated files stay under build and are ignored.
 
-With the current Python genro-builders importable, `npm run export:collections`
-regenerates base, HTML5 and SVG through `to_grammar()`. Never edit a second native tag
-list. Compare the JSON content after regeneration before accepting a change.
+`scripts/requirements.txt` pins the reference Python genro-builders. With that
+version importable, `npm run export:collections` regenerates base, HTML5 and SVG
+through `to_grammar()`. Never edit the exported files by hand.
+`tests/collections-export.test.js` compares the committed base and HTML5 files with
+a new export. SVG is not compared until genro-org/genro-builders#66 is released.
+CI installs the pinned version. Locally, set `GENRO_BUILDERS_PYTHON` to an
+interpreter with that version; without it, the test is skipped.
 
 `npm pack --dry-run` reviews package contents without publication. Runtime files,
 export tooling, README, changelog, Sphinx sources and licensing are packaged.

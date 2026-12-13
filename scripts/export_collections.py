@@ -1,5 +1,9 @@
-"""Export native dialect collections with the owning Python grammar exporter."""
+"""Export native dialect collections with the owning Python grammar exporter.
+
+Give a directory as the first argument to write there instead of src/collections.
+"""
 import json
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -14,7 +18,8 @@ class BaseGrammar(BuilderBase):
 
 
 def main() -> None:
-    destination = Path(__file__).resolve().parents[1] / "src/collections"
+    default = Path(__file__).resolve().parents[1] / "src/collections"
+    destination = Path(sys.argv[1]) if len(sys.argv) > 1 else default
     with TemporaryDirectory() as temporary:
         for name, builder in (("base", BaseGrammar), ("html5", HtmlBuilder), ("svg", SvgBuilder)):
             exported = Path(temporary) / f"{name}.json"

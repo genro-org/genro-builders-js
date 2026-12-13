@@ -11,6 +11,156 @@
   },
   "abstracts": {},
   "elements": {
+    "dataSetter": {
+      "doc": null,
+      "sub_tags": "",
+      "parent_tags": null,
+      "inherits_from": null,
+      "ns": null,
+      "attributes": {
+        "parameters": [
+          {
+            "name": "destination",
+            "kind": "positional_or_keyword",
+            "role": "attribute",
+            "annotation": {
+              "kind": "type",
+              "module": "builtins",
+              "name": "str"
+            },
+            "has_default": false
+          },
+          {
+            "name": "value",
+            "kind": "positional_or_keyword",
+            "role": "attribute",
+            "annotation": {
+              "kind": "any"
+            },
+            "has_default": false
+          },
+          {
+            "name": "attr",
+            "kind": "var_keyword",
+            "role": "attribute",
+            "annotation": {
+              "kind": "any"
+            },
+            "has_default": false
+          }
+        ],
+        "accepts_var_keyword": true,
+        "accepts_var_positional": false
+      },
+      "node_label": null,
+      "collection_key": null,
+      "_meta": {
+        "data_element": true
+      }
+    },
+    "dataFormula": {
+      "doc": null,
+      "sub_tags": "",
+      "parent_tags": null,
+      "inherits_from": null,
+      "ns": null,
+      "attributes": {
+        "parameters": [
+          {
+            "name": "destination",
+            "kind": "positional_or_keyword",
+            "role": "attribute",
+            "annotation": {
+              "kind": "type",
+              "module": "builtins",
+              "name": "str"
+            },
+            "has_default": false
+          },
+          {
+            "name": "func",
+            "kind": "positional_or_keyword",
+            "role": "attribute",
+            "annotation": {
+              "kind": "union",
+              "items": [
+                {
+                  "kind": "type",
+                  "module": "builtins",
+                  "name": "str"
+                },
+                {
+                  "kind": "type",
+                  "module": "collections.abc",
+                  "name": "Callable"
+                }
+              ]
+            },
+            "has_default": false
+          },
+          {
+            "name": "kwargs",
+            "kind": "var_keyword",
+            "role": "attribute",
+            "annotation": null,
+            "has_default": false
+          }
+        ],
+        "accepts_var_keyword": true,
+        "accepts_var_positional": false
+      },
+      "node_label": null,
+      "collection_key": null,
+      "_meta": {
+        "data_element": true
+      }
+    },
+    "dataController": {
+      "doc": null,
+      "sub_tags": "",
+      "parent_tags": null,
+      "inherits_from": null,
+      "ns": null,
+      "attributes": {
+        "parameters": [
+          {
+            "name": "func",
+            "kind": "positional_or_keyword",
+            "role": "attribute",
+            "annotation": {
+              "kind": "union",
+              "items": [
+                {
+                  "kind": "type",
+                  "module": "builtins",
+                  "name": "str"
+                },
+                {
+                  "kind": "type",
+                  "module": "collections.abc",
+                  "name": "Callable"
+                }
+              ]
+            },
+            "has_default": false
+          },
+          {
+            "name": "kwargs",
+            "kind": "var_keyword",
+            "role": "attribute",
+            "annotation": null,
+            "has_default": false
+          }
+        ],
+        "accepts_var_keyword": true,
+        "accepts_var_positional": false
+      },
+      "node_label": null,
+      "collection_key": null,
+      "_meta": {
+        "data_element": true
+      }
+    },
     "svg": {
       "doc": "Switch to the SVG dialect from this node down (BLD.2).\n\n        A sub-builder element: ``_meta['subbuilder']`` switches the active\n        dialect to SVG from this node down. No ``render_tag``: ``<svg>`` is\n        emitted verbatim (HTML5 has a native ``<svg>`` tag).",
       "sub_tags": "",
@@ -126,9 +276,7 @@
       },
       "node_label": null,
       "collection_key": null,
-      "_meta": {
-        "void": true
-      }
+      "_meta": null
     },
     "article": {
       "doc": null,
@@ -243,9 +391,7 @@
       },
       "node_label": null,
       "collection_key": null,
-      "_meta": {
-        "void": true
-      }
+      "_meta": null
     },
     "bdi": {
       "doc": null,
@@ -360,9 +506,7 @@
       },
       "node_label": null,
       "collection_key": null,
-      "_meta": {
-        "void": true
-      }
+      "_meta": null
     },
     "button": {
       "doc": null,
@@ -500,9 +644,7 @@
       },
       "node_label": null,
       "collection_key": null,
-      "_meta": {
-        "void": true
-      }
+      "_meta": null
     },
     "colgroup": {
       "doc": null,
@@ -801,9 +943,7 @@
       },
       "node_label": null,
       "collection_key": null,
-      "_meta": {
-        "void": true
-      }
+      "_meta": null
     },
     "fieldset": {
       "doc": null,
@@ -1148,9 +1288,7 @@
       },
       "node_label": null,
       "collection_key": null,
-      "_meta": {
-        "void": true
-      }
+      "_meta": null
     },
     "html": {
       "doc": null,
@@ -1242,9 +1380,7 @@
       },
       "node_label": null,
       "collection_key": null,
-      "_meta": {
-        "void": true
-      }
+      "_meta": null
     },
     "input": {
       "doc": null,
@@ -1267,9 +1403,7 @@
       },
       "node_label": null,
       "collection_key": null,
-      "_meta": {
-        "void": true
-      }
+      "_meta": null
     },
     "ins": {
       "doc": null,
@@ -1407,9 +1541,7 @@
       },
       "node_label": null,
       "collection_key": null,
-      "_meta": {
-        "void": true
-      }
+      "_meta": null
     },
     "main": {
       "doc": null,
@@ -1524,9 +1656,7 @@
       },
       "node_label": null,
       "collection_key": null,
-      "_meta": {
-        "void": true
-      }
+      "_meta": null
     },
     "meter": {
       "doc": null,
@@ -2101,9 +2231,7 @@
       },
       "node_label": null,
       "collection_key": null,
-      "_meta": {
-        "void": true
-      }
+      "_meta": null
     },
     "span": {
       "doc": null,
@@ -2517,9 +2645,7 @@
       },
       "node_label": null,
       "collection_key": null,
-      "_meta": {
-        "void": true
-      }
+      "_meta": null
     },
     "u": {
       "doc": null,
@@ -2634,9 +2760,7 @@
       },
       "node_label": null,
       "collection_key": null,
-      "_meta": {
-        "void": true
-      }
+      "_meta": null
     },
     "selectedcontent": {
       "doc": "Mirror of the selected option for Customizable Select (HTML 2024).",
@@ -2660,156 +2784,6 @@
       "node_label": null,
       "collection_key": null,
       "_meta": null
-    },
-    "dataSetter": {
-      "doc": null,
-      "sub_tags": "",
-      "parent_tags": null,
-      "inherits_from": null,
-      "ns": null,
-      "attributes": {
-        "parameters": [
-          {
-            "name": "destination",
-            "kind": "positional_or_keyword",
-            "role": "attribute",
-            "annotation": {
-              "kind": "type",
-              "module": "builtins",
-              "name": "str"
-            },
-            "has_default": false
-          },
-          {
-            "name": "value",
-            "kind": "positional_or_keyword",
-            "role": "attribute",
-            "annotation": {
-              "kind": "any"
-            },
-            "has_default": false
-          },
-          {
-            "name": "attr",
-            "kind": "var_keyword",
-            "role": "attribute",
-            "annotation": {
-              "kind": "any"
-            },
-            "has_default": false
-          }
-        ],
-        "accepts_var_keyword": true,
-        "accepts_var_positional": false
-      },
-      "node_label": null,
-      "collection_key": null,
-      "_meta": {
-        "data_element": true
-      }
-    },
-    "dataFormula": {
-      "doc": null,
-      "sub_tags": "",
-      "parent_tags": null,
-      "inherits_from": null,
-      "ns": null,
-      "attributes": {
-        "parameters": [
-          {
-            "name": "destination",
-            "kind": "positional_or_keyword",
-            "role": "attribute",
-            "annotation": {
-              "kind": "type",
-              "module": "builtins",
-              "name": "str"
-            },
-            "has_default": false
-          },
-          {
-            "name": "func",
-            "kind": "positional_or_keyword",
-            "role": "attribute",
-            "annotation": {
-              "kind": "union",
-              "items": [
-                {
-                  "kind": "type",
-                  "module": "builtins",
-                  "name": "str"
-                },
-                {
-                  "kind": "type",
-                  "module": "collections.abc",
-                  "name": "Callable"
-                }
-              ]
-            },
-            "has_default": false
-          },
-          {
-            "name": "kwargs",
-            "kind": "var_keyword",
-            "role": "attribute",
-            "annotation": null,
-            "has_default": false
-          }
-        ],
-        "accepts_var_keyword": true,
-        "accepts_var_positional": false
-      },
-      "node_label": null,
-      "collection_key": null,
-      "_meta": {
-        "data_element": true
-      }
-    },
-    "dataController": {
-      "doc": null,
-      "sub_tags": "",
-      "parent_tags": null,
-      "inherits_from": null,
-      "ns": null,
-      "attributes": {
-        "parameters": [
-          {
-            "name": "func",
-            "kind": "positional_or_keyword",
-            "role": "attribute",
-            "annotation": {
-              "kind": "union",
-              "items": [
-                {
-                  "kind": "type",
-                  "module": "builtins",
-                  "name": "str"
-                },
-                {
-                  "kind": "type",
-                  "module": "collections.abc",
-                  "name": "Callable"
-                }
-              ]
-            },
-            "has_default": false
-          },
-          {
-            "name": "kwargs",
-            "kind": "var_keyword",
-            "role": "attribute",
-            "annotation": null,
-            "has_default": false
-          }
-        ],
-        "accepts_var_keyword": true,
-        "accepts_var_positional": false
-      },
-      "node_label": null,
-      "collection_key": null,
-      "_meta": {
-        "data_element": true
-      }
     }
   }
 }
