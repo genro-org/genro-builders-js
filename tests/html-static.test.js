@@ -54,7 +54,7 @@ test('the declared SVG boundary resolves the bundled registered builder', () => 
     builder.root.svg({ width: 10 }).circle({ cx: 5, cy: 5, r: 4 });
     assert.equal(
         builder.render(),
-        '<svg width="10"><circle cx="5" cy="5" r="4"></circle></svg>',
+        '<svg width="10"><circle cx="5" cy="5" r="4" /></svg>',
     );
 });
 

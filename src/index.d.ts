@@ -73,9 +73,6 @@ export const SOURCE_ROOT: string;
 /** Structural segment that carries the content Data Bag under the wrapper root. */
 export const DATA_ROOT: string;
 
-/** Schema fields of a data-element, stripped from the function bindings. */
-export const DATA_ELEMENT_FIELDS: Set<string>;
-
 /**
  * Return the domain attributes of a node as `[name, value]` pairs.
  *
