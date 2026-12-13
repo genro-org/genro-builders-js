@@ -1,7 +1,6 @@
 // Copyright 2025 Softwell S.r.l. - SPDX-License-Identifier: Apache-2.0
 /** Static HTML5 text renderer. No browser or DOM dependency. */
 import { RendererBase } from './base.js';
-import { formatDisplay } from './display-format.js';
 
 // Maps to _VOID_TAGS in genro_builders/contrib/html/html_renderer.py.
 const VOID_TAGS = new Set([
@@ -107,13 +106,7 @@ export class HtmlRenderer extends RendererBase {
                 ...runtimeAttrs,
             };
         }
-        const { format, mask, locale, places, dtype, ...htmlAttrs } = runtimeAttrs;
-        if (!Array.isArray(item) && (format != null || mask != null || places != null)) {
-            item = formatDisplay(item, {
-                format, mask, places, dtype, locale: this._displayLocale(node, locale),
-            });
-        }
-        let attrs = this._formatAttrs(htmlAttrs);
+        let attrs = this._formatAttrs(runtimeAttrs);
         if (includeDatapath) {
             if (!Object.hasOwn(runtimeAttrs, 'id')) {
                 const id = this.builder.targetId(node);
@@ -139,19 +132,6 @@ export class HtmlRenderer extends RendererBase {
         return `${indent}<${tag}${attrs}>${text}</${tag}>${newline}`;
     }
 
-    /** Resolve an inherited locale in the ancestor's own Data scope. */
-    _displayLocale(node, locale) {
-        if (locale) return locale;
-        for (let parent = node.parentNode; parent; parent = parent.parentNode) {
-            const raw = parent.getAttr('locale');
-            if (raw == null) continue;
-            const value = parent.pointerType(raw)
-                ? parent.data.getItem(parent.absDatapath(raw)) : raw;
-            if (value) return value;
-        }
-        return undefined; // Intl uses the host locale; no browser dependency.
-    }
-
     /** Python-compatible HTML attribute and Genro CSS kwarg adaptation. */
     adaptAttrs(attrs) {
         const out = {};
@@ -159,8 +139,6 @@ export class HtmlRenderer extends RendererBase {
         for (const [rawName, value] of Object.entries(attrs || {})) {
             if (rawName.startsWith(`${this.builder.constructor._name}_`)) {
                 out[this.adapt(rawName)] = value;
-            } else if (rawName === 'dtype') {
-                out.dtype = value;
             } else if (this.builder.constructor.retainedAttrPrefixes
                 .some(prefix => rawName.startsWith(prefix))) {
                 continue;

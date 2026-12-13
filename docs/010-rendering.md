@@ -47,31 +47,20 @@ uses registered dialects and the foreignObject/XHTML boundary.
 
 <a id="gbj-010-015"></a>
 
-## 015 · Scalar presentation
+## 015 · No value formatting
+
+The builders never format a value. `format`, `mask`, `locale` and `places` on a
+Source node are plain attributes: the renderer writes them and does not change
+the text. `dtype` is a retained attribute and is not written. A `mask` or
+`format` on a Data node has no effect on the render. The application formats
+values.
 
 ```javascript
 const page = new HtmlBuilder();
 page.data.setItem('price', 1234.5);
 page.root.div('^price', {format:'#,##0.00', locale:'it-IT', mask:'€ %s'});
-// page.render(): <div>€ 1.234,50</div>
+// page.render(): <div format="#,##0.00" locale="it-IT" mask="€ %s">1234.5</div>
 ```
-
-`format`, `places`, `locale`, `dtype` and `mask` are consumed Source options for
-scalar HTML content. They do not format input values, arbitrary HTML attributes
-or the underlying Data. Numbers support decimal, percent, scientific and patterns
-such as `0.00`, `#,##0.00`; places selects 0–20 fractional places. Number and TYTX
-Decimal values are supported, subject to the host Intl Decimal capability check.
-
-Dates support short/medium/long/full and a bounded LDML token set:
-y, yy, yyyy; M, MM, MMM, MMMM; d, dd; EEE, EEEE; H, HH, h, hh; m, mm; s, ss; a.
-Use separators between fields. Quoted literals are supported. Unsupported tokens
-raise. Typed Date carriers use UTC fields; explicit dtype disambiguates D/H/DH/DHZ.
-
-Locale resolves from the element, then Source ancestors in the declaring scope,
-then the host Intl locale. No DOM language or application fallback is consulted.
-Mask replaces every `%s` with the formatted text. It is not printf: `%f` remains
-literal. Null becomes empty presentation text, so `mask:'[%s]'` yields `[]`.
-Ordinary HTML content is escaped after formatting; masks do not inject markup.
 
 
 ## Explicit pointer suffixes and raw HTML

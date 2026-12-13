@@ -89,7 +89,7 @@ The default follows Bag semantics and removes null-valued attributes.
 Explicit `^path:{}px` suffixes format typed values; named slots retain their
 attributes. Ordinary `${name}` text is literal. See [migration](035-pointer-suffixes.md). Direct synchronous BagResolvers use Bag resolution
 and caching. `_wdg` on a Data value read overrides authored attributes, excluding
-data-elements and attribute-path reads. No mask formatting occurs in data logic.
+data-elements and attribute-path reads. The builders never format a value.
 
 Containers listed in `static containers` call same-name methods while authoring.
 Components listed in `static components` call same-name methods during rendering

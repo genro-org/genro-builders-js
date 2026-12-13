@@ -16,7 +16,7 @@ const page = new HtmlBuilder();
 page.data.setItem('price', 1234.5);
 const body = page.root.html().body();
 body.h1('Hello');
-body.div('^price', {format: '#,##0.00', locale: 'it-IT', mask: '€ %s'});
+body.div('^price');
 const html = page.render();
 ```
 
