@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.8.0 — 2026-12-13
+
+Python reference: genro-builders main at fe9015b.
+
+- BREAKING: The builders never format a value. `format`, `mask`, `locale` and
+  `places` on a Source node are written as attributes, and the text is the raw
+  value. `dtype` is not written. Applications must format values themselves.
+- BREAKING: `svgAttributes` and `DATA_ELEMENT_FIELDS` are no longer exported.
+  `SvgRenderer` writes kebab attribute names when it serializes attributes.
+- BREAKING: `META_ATTRS` is the Python `_meta_attrs` set. `form`, `formId` and
+  `updateOn` are written as attributes.
+- BREAKING: `dataSetter` copies every attribute except `destination`, `value`
+  and `META_ATTRS` onto the datum. `_`-prefixed attributes such as `_wdg` are
+  copied; `nodeId` and `datapath` are not.
+- Data-element bindings remove only the schema fields of the element tag, read
+  from the grammar. For `dataFormula`, `value` is now a binding.
+- HTML void elements come from the `VOID_TAGS` list, as in Python. A grammar
+  `_meta.void` no longer changes how an element closes. The HTML5 void elements
+  have no `_meta` in the Source.
+- SVG void elements are self-closing (`<rect ... />`). `metadata`,
+  `feDiffuseLighting` and `feSpecularLighting` keep their content.
+- The `<svg>` node inside HTML gets kebab attribute names.
+
 ## 0.7.1 — 2026-12-11
 
 - Allow `SourceBagNode.setRelativeData` to retain explicit null attributes through
