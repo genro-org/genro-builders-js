@@ -58,3 +58,25 @@ test('data-element bindings strip only the schema fields of the element tag', ()
     new Page().create();
     assert.deepEqual(names, ['a', 'value']);
 });
+
+// genro-org/genro-builders#71 and genro-org/genro-builders-js#31. Expected values
+// are the output of genro-builders (Python) main at fe9015b for the same input.
+test('SVG elements that take content are not void tags', () => {
+    const image = new SvgBuilder();
+    const svg = image.root.svg();
+    svg.metadata('license');
+    svg.filter({ id: 'f' }).feDiffuseLighting({ lighting_color: 'red' }).feDistantLight({ azimuth: 45 });
+    svg.filter({ id: 'g' }).feSpecularLighting().fePointLight({ x: 1 });
+    svg.rect({ x: 1, focusable: false });
+    assert.equal(image.render(),
+        '<svg><metadata>license</metadata>'
+        + '<filter id="f"><feDiffuseLighting lighting-color="red"><feDistantLight azimuth="45" /></feDiffuseLighting></filter>'
+        + '<filter id="g"><feSpecularLighting><fePointLight x="1" /></feSpecularLighting></filter>'
+        + '<rect x="1" focusable="false" /></svg>');
+});
+
+test('SVG kebab attribute names are written on the svg boundary node', () => {
+    const page = new HtmlBuilder();
+    page.root.div().svg({ stroke_width: 2, width: 10 });
+    assert.equal(page.render(), '<div><svg stroke-width="2" width="10"></svg></div>');
+});

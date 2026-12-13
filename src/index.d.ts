@@ -670,23 +670,11 @@ export class HtmlRenderer extends RendererBase {
     adaptAttrs(attrs: SourceAttributes): SourceAttributes;
 }
 
-/** Static SVG text renderer. No browser or DOM dependency. */
-export class SvgRenderer extends XmlRenderer {
-    /**
-     * Adapt grammar attribute names to SVG wire names.
-     *
-     * @param attrs The attributes.
-     */
-    adaptAttrs(attrs: SourceAttributes): SourceAttributes;
-}
-
 /**
- * Adapt native grammar attribute names to SVG wire names, turning
- * underscores into hyphens for the kebab-case presentation attributes.
- *
- * @param attrs The attributes.
+ * Static SVG text renderer. No browser or DOM dependency. Attribute
+ * serialization writes the kebab-case presentation attributes with hyphens.
  */
-export function svgAttributes(attrs: SourceAttributes | null | undefined): SourceAttributes;
+export class SvgRenderer extends XmlRenderer {}
 
 /** DOM-free HTML5 builder. */
 export class HtmlBuilder extends BuilderBase {

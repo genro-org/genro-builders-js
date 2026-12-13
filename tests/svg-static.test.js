@@ -1,7 +1,7 @@
 // Copyright 2025 Softwell S.r.l. - SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { HtmlBuilder, SvgBuilder, svgAttributes } from '../src/index.js';
+import { HtmlBuilder, SvgBuilder } from '../src/index.js';
 
 test('HTML renders nested SVG with SVG spelling, case, and escaping', () => {
     const page = new HtmlBuilder();
@@ -32,14 +32,6 @@ test('SVG renders HTML through a namespace-correct foreignObject boundary', () =
         + '<div xmlns="http://www.w3.org/1999/xhtml" class="note" style="color: red">A &amp; B</div>'
         + '</foreignObject></svg>',
     );
-});
-
-test('shared SVG attribute adaptation stays pure and preserves namespace author forms', () => {
-    const attrs = { stroke_width: 2, viewBox: '0 0 1 1', xmlns_xlink: 'urn:xlink' };
-    assert.deepEqual(svgAttributes(attrs), {
-        'stroke-width': 2, viewBox: '0 0 1 1', xmlns_xlink: 'urn:xlink',
-    });
-    assert.deepEqual(attrs, { stroke_width: 2, viewBox: '0 0 1 1', xmlns_xlink: 'urn:xlink' });
 });
 
 test('an explicit namespace on the first HTML child overrides the boundary default', () => {
